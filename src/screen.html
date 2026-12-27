@@ -1,0 +1,76 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>白刃 ｜ 真剣白刃取り</title>
+<style>/*STYLE*/</style></head>
+<body><main id="app" data-mode="home">
+  <canvas id="stage" width="1600" height="900" aria-hidden="true"></canvas>
+  <span id="line" role="status" aria-live="polite"></span>
+  <div id="vignette"></div>
+  <nav>
+    <button id="sound" class="circle" aria-label="音を切る"><svg viewBox="0 0 24 24"><path d="M3 9 H7 L12 5 V19 L7 15 H3Z" fill="currentColor"/><path class="on" d="M16 8 Q20 12 16 16 M19 5 Q26 12 19 19"/><path class="off" d="M16 9 L22 15 M22 9 L16 15"/></svg></button>
+    <button id="expand" class="circle" aria-label="全画面表示"><svg viewBox="0 0 24 24"><path d="M4 10 V4 H10 M14 4 H20 V10 M4 14 V20 H10 M14 20 H20 V14"/></svg></button>
+  </nav>
+  <section id="home">
+    <div class="brand">
+      <canvas id="mark" width="940" height="1150" aria-label="白刃"></canvas>
+      <h1>白刃</h1>
+      <div class="vertical">真剣白刃取り</div><span class="seal">一<br>閃</span>
+      <div class="romaji">HAKUJIN</div>
+    </div>
+    <div id="actions">
+      <button id="start" class="brush">いざ勝負 <i></i></button>
+      <div class="links">
+        <button id="demo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 7.9L16 12 10 16.1Z" fill="currentColor"/></svg>演武を見る</button>
+        <span></span><button id="how"><svg viewBox="0 0 24 24"><path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19Z M12 6V21"/></svg>遊び方</button>
+      </div>
+    </div>
+    <footer><div>最高記録　<b id="best">0</b> 本</div><button id="credits">制作資料  <span>＋</span></button></footer>
+  </section>
+  <section id="intro" hidden aria-label="序幕">
+    <div class="hud"><button id="homeIntro" class="leave circle" aria-label="タイトルに戻る"><svg viewBox="0 0 24 24"><path d="M15 4L7 12 15 20"/></svg></button></div>
+    <button id="skip">スキップ <svg viewBox="0 0 24 24"><path d="M4 5 L16 12 L4 19Z" fill="currentColor"/><path d="M20 5V19"/></svg></button>
+  </section>
+  <section id="play" hidden>
+    <div class="hud"><button class="leave circle" aria-label="タイトルに戻る"><svg viewBox="0 0 24 24"><path d="M15 4L7 12 15 20"/></svg></button><strong id="count">一ノ太刀</strong></div>
+    <div id="signal" class="hint">刃が光ったら、タップ または スペース</div>
+    <div id="result" hidden aria-live="polite">
+      <h2 id="verdict"></h2><div id="detail"></div>
+      <button class="brush" id="again"></button>
+    </div>
+  </section>
+  <section id="replay" hidden>
+    <div class="hud"><button class="leave circle" aria-label="タイトルに戻る"><svg viewBox="0 0 24 24"><path d="M15 4L7 12 15 20"/></svg></button><strong>演武</strong>
+      <div id="outcomes" role="group" aria-label="演武の種類">
+        <button data-take="success" aria-pressed="true">成功</button>
+        <button data-take="early" aria-pressed="false">早押し</button>
+        <button data-take="late" aria-pressed="false">遅押し</button>
+        <button data-take="none" aria-pressed="false">見送り</button>
+      </div>
+    </div>
+    <div class="timeline">
+      <button id="toggle" aria-label="一時停止"><svg viewBox="0 0 24 24"><path class="on" d="M8 5V19 M16 5V19" stroke-width="4"/><path class="off" d="M6 4L19 12 6 20Z" fill="currentColor"/></svg></button>
+      <button id="prev" aria-label="1コマ戻る">◂</button>
+      <div class="scrub"><input type="range" id="seek" min="0" max="297" value="0" step="1" aria-label="演武のコマ位置"></div>
+      <button id="next" aria-label="1コマ進む">▸</button>
+      <output id="frame">001 / 298</output><button id="speed">0.5×</button>
+      <button id="stop">接触で止める</button>
+    </div>
+  </section>
+  <dialog id="info"><button id="closeInfo" class="circle" aria-label="閉じる">×</button>
+    <div id="rules"><h2>遊び方</h2>
+    <p>あなたは白い着物の受け手。相手が振り下ろす刃を、両手で挟んで止めます。</p>
+    <p>序幕は「スキップ」かスペースキーで飛ばせます。二句が消え、桜吹雪が舞うと勝負が始まります。</p>
+    <p>刀身が<strong>白く光ったら</strong>、画面を一度タップ。クリックやスペースキーでも遊べます。</p>
+    <p>勝負は一太刀につき一度きり。早すぎても、遅すぎても失敗です。何本続けて取れるか、挑戦してみてください。</p>
+    <button id="begin" class="brush">勝負する <i></i></button></div>
+    <div id="sources" hidden><h2>制作資料</h2>
+    <p>『白刃』では二つの実写映像から動きを取り出し、横から見た二人の動きに合わせ直しました。成功後に刀を挟んだままにじり寄る動きや、失敗して刀が頭に刺さったあとの動きと表情はゲーム用に作りました。</p>
+    <h3>斬り手</h3><p><a href="https://commons.wikimedia.org/wiki/File:Iaido_3.webm" target="_blank" rel="noopener">Iaido 3.webm</a> © Das Morton ・ <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>鍔と柄頭の軌道、頭の動き、踏み込みを計測。角度と距離、再生時間を調整しました。</p>
+    <h3>受け手</h3><p><a href="https://mixkit.co/free-stock-video/man-clapping-his-hands-in-approval-on-a-green-background-43835/" target="_blank" rel="noopener">Mixkit 43835</a> ・ <a href="https://mixkit.co/license/#videoFree" target="_blank" rel="noopener">Stock Video Free License</a><br>拍手の映像で両手首の高さと間隔を計測し、掌を閉じる速さに反映しました。</p>
+    <h3>序幕</h3><p>和太鼓の曲は『白刃』用に Sound で生成し、最初の白刃取りに合わせて編集しました。</p>
+    <details><summary>書体とライセンス</summary><pre>/*LICENSE*/</pre></details>
+    </div>
+  </dialog>
+</main>
+<script>const bg=new Image(); bg.src="/*IMAGE*/";</script>
+<script>/*SCRIPT*/</script></body></html>
